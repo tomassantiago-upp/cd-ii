@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máquina del Tiempo 4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+        body {
+            transition: all 0.8s ease-in-out;
+            overflow-x: hidden;
+        }
+
+        /* Temas por Revolución */
+        .theme-1 {
+            background-color: #3e2723; /* Marrón Sepia/Carbón */
+            color: #d7ccc8;
+            font-family: 'Courier Prime', monospace;
+            background-image: radial-gradient(circle at center, #5d4037 0%, #212121 100%);
+        }
+        .theme-2 {
+            background-color: #1a237e; /* Azul Eléctrico */
+            color: #e8eaf6;
+            font-family: 'Share Tech Mono', monospace;
+            background-image: linear-gradient(to right, #1a237e, #000000);
+        }
+        .theme-3 {
+            background-color: #000000; /* Negro Matrix */
+            color: #00e676;
+            font-family: 'Courier Prime', monospace;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,0,0.05) 2px, rgba(0,255,0,0.05) 4px);
+        }
+        .theme-4 {
+            background-color: #fafafa; /* Blanco Futuro / Apple */
+            color: #212121;
+            font-family: 'Orbitron', sans-serif;
+            background-image: radial-gradient(circle at top right, #e0f7fa 0%, #fafafa 100%);
+        }
+
+        /* Efectos de texto */
+        .glitch-hover:hover {
+            text-shadow: 2px 2px #ff00c1, -2px -2px #00fff9;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Botones del panel de control */
+        .control-btn {
+            transition: all 0.3s;
+        }
+        .control-btn.active {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px currentColor;
+        }
+    </style>
+</head>
+<body class="theme-4 min-h-screen flex flex-col justify-between" id="main-body">
+
+    <!-- Header / Panel de Estado -->
+    <header class="p-6 border-b border-opacity-20 flex justify-between items-center" id="header-border">
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold tracking-widest">CRONO-NAVEGADOR <span id="version-text">v4.0</span></h1>
+            <p class="text-sm opacity-70 mt-1" id="status-text">ESTADO: CONECTADO AL PRESENTE</p>
+        </div>
+        <div class="hidden md:block text-right">
+            <p class="text-xs opacity-50">CURSO: COMPETENCIAS DIGITALES</p>
+            <p class="text-xs opacity-50">BLOQUE 2: PROTOCOLO INICIADO</p>
+        </div>
+    </header>
+
+    <!-- Contenido Principal (Pantalla de la Máquina) -->
+    <main class="flex-grow flex flex-col items-center justify-center p-6 text-center">
+        
+        <!-- Contenedor Dinámico -->
+        <div id="content-display" class="max-w-4xl w-full fade-in">
+            <div class="text-8xl md:text-9xl mb-6" id="era-icon">🤖</div>
+            <h2 class="text-4xl md:text-6xl font-bold mb-4 uppercase" id="era-title">Bienvenidos al Futuro</h2>
+            <p class="text-xl md:text-2xl opacity-80 mb-8 max-w-2xl mx-auto" id="era-desc">Selecciona un periodo en el panel de control para iniciar el viaje temporal.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left mt-12 hidden" id="era-stats">
+                <div class="p-6 border rounded-lg bg-black bg-opacity-10 border-opacity-30 backdrop-blur-sm" id="stat-box-1">
+                    <h3 class="text-sm font-bold uppercase mb-2 opacity-60">💀 Trabajo Destruido</h3>
+                    <p class="text-xl" id="job-lost">---</p>
+                </div>
+                <div class="p-6 border rounded-lg bg-black bg-opacity-10 border-opacity-30 backdrop-blur-sm" id="stat-box-2">
+                    <h3 class="text-sm font-bold uppercase mb-2 opacity-60">✨ Trabajo Creado</h3>
+                    <p class="text-xl" id="job-gained">---</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Panel de Control (Línea de tiempo) -->
+    <footer class="p-6 pb-12">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-center text-xs opacity-50 mb-4 tracking-widest uppercase">Panel de Control Temporal</p>
+            <div class="flex justify-between items-center relative">
+                <!-- Línea conectora -->
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-current opacity-20 -z-10 transform -translate-y-1/2"></div>
+                
+                <!-- Botones -->
+                <button onclick="changeEra(1)" id="btn-1" class="control-btn w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-current flex items-center justify-center font-bold text-xl bg-opacity-90 backdrop-blur-md">1.0</button>
+                <button onclick="changeEra(2)" id="btn-2" class="control-btn w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-current flex items-center justify-center font-bold text-xl bg-opacity-90 backdrop-blur-md">2.0</button>
+                <button onclick="changeEra(3)" id="btn-3" class="control-btn w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-current flex items-center justify-center font-bold text-xl bg-opacity-90 backdrop-blur-md">3.0</button>
+                <button onclick="changeEra(4)" id="btn-4" class="control-btn w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-current flex items-center justify-center font-bold text-xl bg-opacity-90 backdrop-blur-md active">4.0</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de las Revoluciones
+        const eras = {
+            1: {
+                theme: 'theme-1',
+                icon: '🚂',
+                title: 'Mecanización y Vapor',
+                desc: 'Finales del Siglo XVIII. La fuerza muscular es reemplazada por la máquina de vapor y el carbón. Nace la fábrica.',
+                lost: 'Artesanos textiles manuales, Conductores de carretas lentas.',
+                gained: 'Operadores de locomotoras, Mecánicos de calderas, Mineros de carbón.',
+                borderColor: 'border-[#d7ccc8]'
+            },
+            2: {
+                theme: 'theme-2',
+                icon: '⚡',
+                title: 'Electricidad y Masa',
+                desc: 'Finales del Siglo XIX. Llega la línea de ensamblaje (Ford), el motor de combustión y la electrificación de las ciudades.',
+                lost: 'Encendedores de faroles callejeros, Fabricantes de carruajes.',
+                gained: 'Técnicos electricistas, Obreros de línea de montaje, Operadores de teléfono.',
+                borderColor: 'border-[#e8eaf6]'
+            },
+            3: {
+                theme: 'theme-3',
+                icon: '💻',
+                title: 'Informática y Datos',
+                desc: 'Mediados del Siglo XX. La llegada de los transistores, las computadoras personales, la automatización básica y el internet.',
+                lost: 'Operadoras telefónicas manuales, Mecanógrafos, Calculistas humanos.',
+                gained: 'Programadores de software, Técnicos de TI, Diseñadores web.',
+                borderColor: 'border-[#00e676]'
+            },
+            4: {
+                theme: 'theme-4',
+                icon: '🤖',
+                title: 'Sistemas Ciberfísicos',
+                desc: 'El Presente. Inteligencia Artificial, Internet de las Cosas (IoT), Big Data y robótica avanzada.',
+                lost: 'Cajeros de supermercado, Capturistas de datos, (Próximamente: Choferes).',
+                gained: 'Ingenieros de Prompts (IA), Especialistas en Ciberseguridad, Analistas de Big Data.',
+                borderColor: 'border-[#212121]'
+            }
+        };
+
+        function changeEra(eraId) {
+            const data = eras[eraId];
+            const body = document.getElementById('main-body');
+            const content = document.getElementById('content-display');
+            
+            // Efecto de reinicio de animación
+            content.classList.remove('fade-in');
+            void content.offsetWidth; // Trigger reflow
+            
+            // Actualizar Clases del Tema
+            body.className = `${data.theme} min-h-screen flex flex-col justify-between`;
+            document.getElementById('header-border').className = `p-6 border-b ${data.borderColor} border-opacity-20 flex justify-between items-center`;
+            
+            // Actualizar Contenido Textual
+            document.getElementById('version-text').innerText = `v${eraId}.0`;
+            document.getElementById('status-text').innerText = `ESTADO: VIAJANDO A LA FASE ${eraId}`;
+            
+            document.getElementById('era-icon').innerText = data.icon;
+            document.getElementById('era-title').innerText = data.title;
+            document.getElementById('era-desc').innerText = data.desc;
+            
+            document.getElementById('era-stats').classList.remove('hidden');
+            document.getElementById('job-lost').innerText = data.lost;
+            document.getElementById('job-gained').innerText = data.gained;
+
+            // Actualizar color de bordes de las cajas
+            document.getElementById('stat-box-1').className = `p-6 border rounded-lg bg-black bg-opacity-10 border-opacity-30 backdrop-blur-sm ${data.borderColor}`;
+            document.getElementById('stat-box-2').className = `p-6 border rounded-lg bg-black bg-opacity-10 border-opacity-30 backdrop-blur-sm ${data.borderColor}`;
+
+            // Actualizar Botones Activos
+            for(let i=1; i<=4; i++) {
+                const btn = document.getElementById(`btn-${i}`);
+                if(i === eraId) {
+                    btn.classList.add('active');
+                    btn.style.backgroundColor = 'currentColor';
+                    // Pequeño truco para invertir color del número en el botón activo
+                    btn.style.color = getComputedStyle(body).backgroundColor; 
+                } else {
+                    btn.classList.remove('active');
+                    btn.style.backgroundColor = 'transparent';
+                    btn.style.color = 'currentColor';
+                }
+            }
+            
+            // Lanzar animación
+            content.classList.add('fade-in');
+        }
+    </script>
+</body>
+</html>
